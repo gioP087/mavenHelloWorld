@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  workflow_dispatch:    # ← trigger manuale via API — obbligatorio per il tuo agent
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build e test
+        run: mvn clean verify --no-transfer-progress
